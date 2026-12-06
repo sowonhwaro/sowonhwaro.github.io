@@ -470,6 +470,9 @@
     min-width: 0;
   }
   .cat-tabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 720px) {
+    .cat-tabs { flex-wrap: wrap; overflow: visible; }
+  }
   .cat-tab {
     flex: 0 0 auto;
     padding: 8px 14px;
