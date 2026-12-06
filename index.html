@@ -715,6 +715,75 @@
     border-color: var(--accent);
     color: #fff;
   }
+
+  /* Menu card with photo */
+  .menu-grid { grid-template-columns: 1fr; }
+  @media (min-width: 760px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .menu-row {
+    padding: 10px;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .menu-thumb {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .menu-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .menu-row-main { display: flex; flex-direction: column; justify-content: center; }
+  .menu-row-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+  }
+  .price-was {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-faint);
+    text-decoration: line-through;
+  }
+  .price-now { color: var(--gold); }
+  .menu-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .sig-price del {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-faint);
+    margin-right: 6px;
+  }
+  .event-strip {
+    margin-top: 12px;
+    background: linear-gradient(135deg, rgba(184, 59, 43, 0.18), var(--bg-elev));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .event-strip strong { color: var(--gold); }
 </style>
 </head>
 <body>
@@ -756,7 +825,7 @@
   <div class="wrap nav-scroll">
     <a class="nav-chip" href="#benefit">혜택·소식</a>
     <a class="nav-chip" href="#signature">대표 메뉴</a>
-    <a class="nav-chip" href="#menu">전체 메뉴 42</a>
+    <a class="nav-chip" href="#menu">전체 메뉴 76</a>
     <a class="nav-chip" href="#reviews">방문자 후기</a>
     <a class="nav-chip" href="#location">오시는 길·영업시간</a>
     <a class="nav-chip" href="#connect">채널 연결</a>
@@ -797,6 +866,9 @@
           </div>
         </div>
       </div>
+      <div class="event-strip">
+        🎁 <strong>리뷰·SNS 이벤트</strong> — 네이버 리뷰 또는 SNS 후기 작성 시 <strong>계란탕 · 모밀류 · 타코와사비 · 생맥주(소) · 무알콜주류</strong> 중 1가지 서비스
+      </div>
     </div>
   </section>
 
@@ -807,42 +879,42 @@
           <div class="sec-kicker">SIGNATURE</div>
           <h2 class="sec-title">소원화로 대표 화로모듬</h2>
         </div>
-        <a class="sec-link" href="#menu">전체 42종 보기 →</a>
+        <a class="sec-link" href="#menu">전체 76종 보기 →</a>
       </div>
       <div class="sig-grid">
         <article class="sig-card">
-          <img class="sig-photo" src="yakiniku.jpg" alt="야키니쿠 화로모듬(300g)">
+          <img class="sig-photo" src="menu-img/set-yakiniku-modum.jpg" alt="야키니쿠 화로모듬(300g)">
           <div class="sig-body">
             <span class="sig-badge">시그니처 BEST</span>
             <h3 class="sig-name">야키니쿠 화로모듬 (300g)</h3>
-            <p class="sig-desc">차완무시(일본식 계란찜), 살치살, 본갈비살, 양념갈비살, 모듬야채를 한 번에 맛보는 대표 구성.</p>
-            <div class="sig-price">49,000원</div>
+            <p class="sig-desc">차완무시, 야채꼬치, 특상 살치살 100g, 특상 본갈비살 100g, 양념 늑간살 100g을 한 번에 맛보는 대표 구성.</p>
+            <div class="sig-price"><del>63,000원</del>49,000원</div>
           </div>
         </article>
         <article class="sig-card">
-          <img class="sig-photo" src="tokujo.jpg" alt="도쿠죠 화로모듬">
+          <img class="sig-photo" src="menu-img/set-tokujo-modum.jpg" alt="도쿠죠 화로모듬">
           <div class="sig-body">
             <span class="sig-badge">스페셜 라인</span>
             <h3 class="sig-name">도쿠죠 화로모듬</h3>
-            <p class="sig-desc">쿠로고마 캬베츠, 타마고무시, 야사이모리, 도쿠죠 미스지·우스기리·카루비와 디저트까지.</p>
-            <div class="sig-price">84,000원</div>
+            <p class="sig-desc">차완무시, 양배추샐러드, 야채꼬치, 투플 한우부채살·차돌박이, 특상 진갈비살과 디저트까지.</p>
+            <div class="sig-price"><del>96,000원</del>84,000원</div>
           </div>
         </article>
         <article class="sig-card">
-          <img class="sig-photo" src="premium.jpg" alt="프리미엄 화로모듬(600g)">
+          <img class="sig-photo" src="menu-img/set-premium-modum.jpg" alt="프리미엄 화로모듬(600g)">
           <div class="sig-body">
             <span class="sig-badge">프리미엄 600g</span>
             <h3 class="sig-name">프리미엄 화로모듬 (600g)</h3>
-            <p class="sig-desc">차완무시, 진갈비살, 1++ 한우 부채살·차돌박이, 살치살, 본갈비살, 양념갈비살, 모듬야채.</p>
-            <div class="sig-price">129,000원</div>
+            <p class="sig-desc">야키니쿠·도쿠죠 모듬에 특상 살치살·본갈비살·양념 늑간살까지 더한 600g 프리미엄 구성.</p>
+            <div class="sig-price"><del>147,000원</del>129,000원</div>
           </div>
         </article>
       </div>
 
       <div class="omakase-banner">
         <div class="omakase-info">
-          <h3>✨ 코스 오마카세 예약 (1일 2팀 한정 · 2~4명)</h3>
-          <p>1인 79,000원 · 한우, 제철 사시미, 프리미엄 부위로 구성된 예약 전용 풀코스</p>
+          <h3>✨ 소원화로 오마카세 코스 (1일 2팀 한정)</h3>
+          <p>1인 79,000원 · 야키니쿠·사시미·식사를 모두 즐기는 예약 전용 코스 (예약 주문만 가능)</p>
         </div>
         <a class="btn-primary" href="https://m.place.naver.com/restaurant/1163183628/booking" target="_blank" rel="noopener">오마카세 예약하기</a>
       </div>
@@ -854,22 +926,26 @@
       <div class="sec-head">
         <div>
           <div class="sec-kicker">ALL MENU</div>
-          <h2 class="sec-title">전체 메뉴 (42종)</h2>
+          <h2 class="sec-title">전체 메뉴 (76종)</h2>
         </div>
         <a class="sec-link" href="https://m.place.naver.com/restaurant/1163183628/menu/list" target="_blank" rel="noopener">플레이스 메뉴판 →</a>
       </div>
       <div class="menu-controls">
         <div class="cat-tabs" role="tablist" aria-label="메뉴 카테고리">
-          <button class="cat-tab active" data-cat="all">전체 (42)</button>
-          <button class="cat-tab" data-cat="추천·세트">추천·세트 (5)</button>
-          <button class="cat-tab" data-cat="한우·소고기">한우·소고기 (13)</button>
-          <button class="cat-tab" data-cat="사시미·일품">사시미·일품 (12)</button>
-          <button class="cat-tab" data-cat="식사·사이드">식사·사이드 (12)</button>
+          <button class="cat-tab active" data-cat="all">전체</button>
+          <button class="cat-tab" data-cat="세트·모리아와세">세트·모리아와세</button>
+          <button class="cat-tab" data-cat="야키니쿠">야키니쿠</button>
+          <button class="cat-tab" data-cat="사시미·육회">사시미·육회</button>
+          <button class="cat-tab" data-cat="이자카야 안주">이자카야 안주</button>
+          <button class="cat-tab" data-cat="식사·면·찌개">식사·면·찌개</button>
+          <button class="cat-tab" data-cat="사케·전통주">사케·전통주</button>
+          <button class="cat-tab" data-cat="맥주·하이볼·음료">맥주·하이볼·음료</button>
         </div>
         <div class="search-box">
           <input class="search-input" id="menu-search" type="search" placeholder="메뉴 검색 (예: 살치살, 우니, 우동)">
         </div>
       </div>
+      <div class="menu-note" id="menu-note"></div>
       <div class="menu-grid" id="menu-list"></div>
     </div>
   </section>
@@ -999,56 +1075,111 @@
 
 <script>
 const MENUS = [
-  { cat: "추천·세트", name: "야키니쿠 화로모듬(300g)", price: "49,000원", rep: true, desc: "차완무시, 살치살, 본갈비살, 양념갈비살, 모듬야채를 전부 맛볼 수 있는 대표 메뉴" },
-  { cat: "추천·세트", name: "도쿠죠 화로모듬", price: "84,000원", rep: true, desc: "쿠로고마 캬베츠, 타마고무시, 야사이모리, 도쿠죠 미스지, 우스기리 바라니쿠, 도쿠죠 카루비, 디저트" },
-  { cat: "추천·세트", name: "프리미엄 화로모듬(600g)", price: "129,000원", rep: true, desc: "차완무시, 진갈비살, 한우 부채살, 한우 차돌박이, 살치살, 본갈비살, 양념갈비살, 모듬야채" },
-  { cat: "추천·세트", name: "사시미 모리아와세", price: "57,000원", rep: true, desc: "쿠로고마 캬베츠, 유케, 아마에비 사시미, 도쿠죠 우니, 이쿠라(연어알), 타코와사비, 안키모 폰즈즈케" },
-  { cat: "추천·세트", name: "맛보기 화로모듬", price: "29,900원", rep: false, desc: "소원화로의 인기 부위를 합리적인 가격에 다양하게 즐기는 모듬 (혼술·혼밥 가능 / 살치살, 갈비본살, 한우 차돌박이, 특상 진갈비살)" },
-
-  { cat: "한우·소고기", name: "1++ 한우 차돌사시미(100g)", price: "25,000원", desc: "최상급 투뿔 한우 중 좋은 부위만 엄선한 고소하고 쫄깃한 한 입" },
-  { cat: "한우·소고기", name: "특상 진갈비살(300g)", price: "75,000원", desc: "소원화로에서 가장 육즙이 가득하고 입안에서 사르르 녹는 황제진꽃살" },
-  { cat: "한우·소고기", name: "1++ 한우 부채살", price: "35,000원", desc: "풍부한 마블링과 쫄깃한 식감, 입안에 퍼지는 깊은 육향과 육즙" },
-  { cat: "한우·소고기", name: "1++ 한우 부채살(300g)", price: "102,000원", desc: "풍부한 마블링과 쫄깃한 식감의 1++ 한우 부채살 대용량" },
-  { cat: "한우·소고기", name: "꽃갈비살(100g)", price: "26,000원", desc: "고소함과 육즙이 가득한 최고급 갈비살" },
-  { cat: "한우·소고기", name: "1++ 한우 차돌박이(100g)", price: "23,000원", desc: "얇게 썰어 고소함을 극대화한 프리미엄 한우 차돌박이" },
-  { cat: "한우·소고기", name: "1++ 한우 차돌박이(300g)", price: "66,000원", desc: "얇게 썰어 고소함을 극대화한 프리미엄 한우 차돌박이 300g" },
-  { cat: "한우·소고기", name: "살치살(100g)", price: "19,000원", desc: "부드러운 결과 짙은 풍미가 조화를 이루는 미식가의 선택" },
-  { cat: "한우·소고기", name: "살치살(300g)", price: "54,000원", desc: "살치살로만 구성된 300g 단품 메뉴" },
-  { cat: "한우·소고기", name: "갈비본살(100g)", price: "18,000원", desc: "갈비뼈 사이에서 뽑은 진한 고기 맛과 풍부한 식감" },
-  { cat: "한우·소고기", name: "갈비본살(300g)", price: "51,000원", desc: "야키니쿠 소스를 곁들인 본갈비살 300g 메뉴" },
-  { cat: "한우·소고기", name: "양념 갈비살(100g)", price: "15,000원", desc: "감칠맛 가득한 특제 양념에 재운 쫄깃한 늑간살" },
-  { cat: "한우·소고기", name: "양념 갈비살(400g)", price: "56,000원", desc: "특제 양념으로 버무린 양념 갈비살 400g 메뉴" },
-
-  { cat: "사시미·일품", name: "아마우니유케", price: "49,000원", desc: "쿠로고마 캬베츠, 도쿠죠 유케(80g), 아마에비 사시미(20ea), 도쿠죠 우니(50g)" },
-  { cat: "사시미·일품", name: "소원 스키야키", price: "27,000원", desc: "간장 베이스 육수에 소고기와 야채를 함께 끓여낸 스키야키" },
-  { cat: "사시미·일품", name: "오뎅탕", price: "25,000원", desc: "다양한 오뎅과 꼬치오뎅, 유부주머니, 무를 끓여낸 모듬 냄비 요리" },
-  { cat: "사시미·일품", name: "특상 우니(50g)", price: "19,000원", desc: "녹아드는 진한 맛과 바다의 감칠맛을 담은 최상급 우니" },
-  { cat: "사시미·일품", name: "1++ 한우 육회(100g)", price: "19,000원", desc: "1++ 한우를 사용하여 신선하게 무쳐낸 한우 육회" },
-  { cat: "사시미·일품", name: "단새우(20ea)", price: "17,000원", desc: "입안에서 녹진하게 퍼지는 단맛의 생새우 사시미" },
-  { cat: "사시미·일품", name: "모짜렐라 토마토", price: "17,000원", desc: "발사믹과 트러플 오일 소스를 곁들인 깔끔한 술안주" },
-  { cat: "사시미·일품", name: "계란탕", price: "15,000원", desc: "부드럽게 풀린 계란과 게살, 버섯이 들어간 따뜻한 국물 안주" },
-  { cat: "사시미·일품", name: "안키모 폰즈즈케(4p)", price: "9,000원", desc: "바다의 푸아그라 아귀간에 산뜻한 폰즈 소스를 곁들인 일품 요리" },
-  { cat: "사시미·일품", name: "타코와사비(70g)", price: "8,000원", desc: "톡 쏘는 와사비 향과 탱글한 문어의 청량한 조화" },
-  { cat: "사시미·일품", name: "타마고야끼", price: "8,000원", desc: "체다치즈와 명란마요가 들어간 일본식 계란말이" },
-  { cat: "사시미·일품", name: "셀프 초밥(10p)", price: "4,000원", desc: "모든 고기와 사시미 메뉴를 올려 나만의 초밥으로 즐기는 사이드" },
-
-  { cat: "식사·사이드", name: "소고기된장술밥", price: "12,000원", desc: "진한 된장찌개와 밥이 어우러진 묵직한 특선 후식" },
-  { cat: "식사·사이드", name: "화로된장찌개", price: "9,000원", desc: "화로에 올려 끓일수록 구수하고 깊은 감칠맛이 나는 특제 된장찌개" },
-  { cat: "식사·사이드", name: "해물순두부찌개", price: "9,000원", desc: "부드러운 순두부와 칼칼한 국물이 어우러진 해물순두부찌개" },
-  { cat: "식사·사이드", name: "유부우동", price: "9,000원", desc: "깔끔한 가쓰오부시 육수에 쫀득한 면발과 큼지막한 유부" },
-  { cat: "식사·사이드", name: "김치우동", price: "9,000원", desc: "따끈하고 칼칼한 국물이 일품인 인기 술안주 겸 식사" },
-  { cat: "식사·사이드", name: "얼큰해물라면", price: "8,000원", desc: "얼큰한 국물에 해물과 순두부, 계란이 들어간 라면" },
-  { cat: "식사·사이드", name: "냉모밀", price: "7,000원", desc: "시원한 살얼음 모밀 육수에 고소한 메밀면을 더한 개운한 한 입" },
-  { cat: "식사·사이드", name: "비빔모밀", price: "7,000원", desc: "매콤달콤 비빔소스에 고소한 메밀면을 비벼 먹는 별미" },
-  { cat: "식사·사이드", name: "뚝배기치즈짜파게티", price: "6,000원", desc: "숯불구이와 잘 어울리는 짜장에 고소한 치즈를 녹여낸 메뉴" },
-  { cat: "식사·사이드", name: "차완무시(일본식계란찜)", price: "5,000원", desc: "부드럽고 촉촉한 식감과 고기 육수의 깊은 감칠맛" },
-  { cat: "식사·사이드", name: "모듬야채(대파,버섯,토마토)", price: "5,000원", desc: "화로에 구워 먹기 좋은 꼬치 야채 모듬" },
-  { cat: "식사·사이드", name: "흑임자양배추샐러드", price: "2,000원", desc: "고소한 흑임자 드레싱을 곁들인 양배추 샐러드" }
+  {, cat: "세트·모리아와세", name: "야키니쿠 화로모듬 (300g)", price: "49,000원", was: "63,000원", rep: true, img: "menu-img/set-yakiniku-modum.jpg", desc: "차완무시, 야채꼬치, 특상 살치살 100g, 특상 본갈비살 100g, 양념 늑간살 100g" },
+  {, cat: "세트·모리아와세", name: "도쿠죠 화로모듬", price: "84,000원", was: "96,000원", rep: true, img: "menu-img/set-tokujo-modum.jpg", desc: "차완무시, 양배추샐러드, 야채꼬치, 투플 한우부채살 100g, 투플 한우차돌박이 100g, 특상 진갈비살 100g, 디저트(아이스크림)" },
+  {, cat: "세트·모리아와세", name: "프리미엄 화로모듬 (600g)", price: "129,000원", was: "147,000원", rep: true, img: "menu-img/set-premium-modum.jpg", desc: "차완무시, 양배추샐러드, 야채꼬치, 투플 한우부채살·차돌박이·특상 진갈비살·살치살·본갈비살·양념 늑간살 각 100g, 디저트" },
+  {, cat: "세트·모리아와세", name: "사시미 모리아와세", price: "57,000원", was: "66,000원", rep: true, img: "menu-img/set-sashimi-moriawase.jpg", desc: "양배추샐러드, 투플 한우육회 80g, 특선 단새우 10ea, 특선 성게알 50g, 연어알 30g, 타코 와사비 30g, 안키모 폰즈즈케 50g · 김·밥·무생채·와사비·무순·묵은지 함께 제공" },
+  {, cat: "세트·모리아와세", name: "단새우니육회", price: "49,000원", was: "57,000원", rep: true, img: "menu-img/set-dansaewoo-uni-yukhoe.jpg", desc: "양배추샐러드, 투플 한우육회 80g, 특선 단새우 20ea, 특선 성게알 50g · 고소한 육회와 녹진한 단새우, 성게알을 한 접시에" },
+  {, cat: "세트·모리아와세", name: "도쿠죠 미스지 세트 (300g)", price: "102,000원", was: "105,000원", img: "menu-img/set-tokujo-misuji.jpg", desc: "특상 투플 한우(No.9) 부채살 300g" },
+  {, cat: "세트·모리아와세", name: "도쿠죠 카루비 세트 (300g)", price: "75,000원", was: "78,000원", img: "menu-img/set-tokujo-karubi.jpg", desc: "특상 프라임 진갈비살(꽃갈비살) 300g" },
+  {, cat: "세트·모리아와세", name: "우스기리 바라니쿠 세트 (300g)", price: "66,000원", was: "69,000원", img: "menu-img/set-usugiri-baraniku.jpg", desc: "특상 투플 한우(No.9) 차돌박이 300g" },
+  {, cat: "세트·모리아와세", name: "카이노미 세트 (300g)", price: "54,000원", was: "57,000원", img: "menu-img/set-kainomi.jpg", desc: "프라임 특상 살치살 300g" },
+  {, cat: "세트·모리아와세", name: "혼노 카루비 세트 (300g)", price: "51,000원", was: "54,000원", img: "menu-img/set-honno-karubi.jpg", desc: "프라임 본갈비살 300g" },
+  {, cat: "세트·모리아와세", name: "우마타레 하라미 세트 (400g)", price: "56,000원", was: "60,000원", img: "menu-img/set-umatare-harami.jpg", desc: "프라임 양념 늑간살 400g" },
+  {, cat: "세트·모리아와세", name: "소원화로 오마카세 코스 (1인)", price: "79,000원", desc: "야키니쿠·사시미·식사를 모두 즐기는 예약 전용 코스 · 1일 2팀 한정, 예약 주문만 가능" },
+  {, cat: "야키니쿠", name: "투플 한우부채살(No.9) 100g", price: "35,000원", img: "menu-img/yaki-buchaesal.jpg", desc: "풍부한 마블링과 적절한 살코기 질감, 한입에 넣는 순간 육향이 풍부하게 퍼지는 부위 · 도쿠죠 미스지" },
+  {, cat: "야키니쿠", name: "특상 진갈비살(프라임) 100g", price: "26,000원", img: "menu-img/yaki-jingalbisal.jpg", desc: "고소함과 육즙이 가득한 최고급 진갈비살 · 도쿠죠 카루비" },
+  {, cat: "야키니쿠", name: "투플 한우차돌박이(No.9) 100g", price: "23,000원", img: "menu-img/yaki-chadolbakgi.jpg", desc: "얇게 썰어 고소함을 극대화한 프리미엄 한우 차돌박이 · 우스기리 바라니쿠" },
+  {, cat: "야키니쿠", name: "특상 살치살(프라임) 100g", price: "19,000원", img: "menu-img/yaki-salchisal.jpg", desc: "부드러운 결고 짙은 풍미가 조화를 이루는 미식가의 선택 · 카이노미" },
+  {, cat: "야키니쿠", name: "특상 본갈비살(프라임) 100g", price: "18,000원", img: "menu-img/yaki-bongalbisal.jpg", desc: "갈비뼈 사이에서 뽑아낸 진한 고기 맛 · 혼노 카루비" },
+  {, cat: "야키니쿠", name: "양념 늑간살(프라임) 100g", price: "15,000원", img: "menu-img/yaki-yangnyeom-neukgansal.jpg", desc: "감칠맛 가득한 특제 양념에 재운 쫄깃한 늑간살 · 우마타레 하라미" },
+  {, cat: "사시미·육회", name: "투플 한우육회 100g", price: "19,000원", rep: true, img: "menu-img/sasi-yukhoe.jpg", desc: "신선한 육질과 고소한 참기름이 어우러진 한입 · 도쿠죠 유케" },
+  {, cat: "사시미·육회", name: "투플 한우차돌 사시미 100g", price: "25,000원", img: "menu-img/sasi-chadol-sashimi.jpg", desc: "얇게 썬 한우 차돌박이 사시미, 고소하고 담백한 한입 · 도쿠죠 우스기리" },
+  {, cat: "사시미·육회", name: "특선 성게알 50g", price: "19,000원", img: "menu-img/sasi-uni.jpg", desc: "녹아드는 진한 맛과 바다의 깊은 감칠맛, 최상급 우니 · 도쿠죠 우니" },
+  {, cat: "사시미·육회", name: "특선 단새우 20ea", price: "17,000원", img: "menu-img/sasi-dansaewoo.jpg", desc: "탱글탱글한 새우 살의 달콤함과 진한 감칠맛 · 아마에비 사시미" },
+  {, cat: "사시미·육회", name: "안키모 폰즈즈케 100g", price: "9,000원", img: "menu-img/sasi-ankimo.jpg", desc: "바다의 푸아그라 아귀간에 폰즈 소스를 곁들인 담백한 일품" },
+  {, cat: "사시미·육회", name: "타코 와사비 70g", price: "8,000원", img: "menu-img/sasi-tako-wasabi.jpg", desc: "톡 쏘는 와사비 향과 탱글한 문어의 청량한 조화" },
+  {, cat: "이자카야 안주", name: "소원 스키야키", price: "27,000원", img: "menu-img/anju-sukiyaki.jpg", desc: "간장 베이스 육수에 얇은 소고기와 야채를 함께 끓여낸 깊고 진한 스키야키" },
+  {, cat: "이자카야 안주", name: "오뎅 꼬치 모듬전골", price: "25,000원", img: "menu-img/anju-oden-jeongol.jpg", desc: "야채와 오뎅, 꼬치오뎅, 유부주머니, 두부로 구성된 다양한 어묵 전골" },
+  {, cat: "이자카야 안주", name: "모짜렐라 토마토 햄", price: "17,000원", img: "menu-img/anju-mozzarella-tomato.jpg", desc: "진한 치즈가 듬뿍 올라간 토마토햄 샐러드" },
+  {, cat: "이자카야 안주", name: "가쯔오 계란탕", price: "15,000원", img: "menu-img/anju-katsuo-gyerantang.jpg", desc: "부드럽게 풀린 계란에 가쓰오부시 육수의 감칠맛을 더한 따뜻한 탕" },
+  {, cat: "이자카야 안주", name: "소원된장술밥", price: "12,000원", img: "menu-img/anju-doenjang-sulbap.jpg", desc: "진한 된장찌개에 밥 한 공기를 더한 든든한 술밥" },
+  {, cat: "이자카야 안주", name: "콘 참치마요 크래커", price: "9,000원", img: "menu-img/anju-corn-tuna-cracker.jpg", desc: "고소한 콘 참치마요와 바삭한 크래커가 어우러진 가벼운 술안주" },
+  {, cat: "이자카야 안주", name: "명란마요 계란말이", price: "8,000원", img: "menu-img/anju-myeongnan-gyeranmari.jpg", desc: "부드러운 계란말이에 명란마요 소스를 올려 입안 가득 풍성한 안주" },
+  {, cat: "이자카야 안주", name: "단새우니 (단새우 20ea + 성게알 50g)", price: "35,000원", tag: "특가", img: "menu-img/anju-dansaewoo-uni.jpg", desc: "녹진한 단새우에 바다를 가득 담은 성게알을 한 접시에 즐기는 사시미 세트" },
+  {, cat: "식사·면·찌개", name: "화로 된장찌개", price: "9,000원", img: "menu-img/siksa-doenjang-jjigae.jpg", desc: "화로에 올려 끓일수록 구수하고 깊은 감칠맛이 가득한 특제 된장찌개 · 리뷰·SNS 이벤트 메뉴" },
+  {, cat: "식사·면·찌개", name: "해물 순두부찌개", price: "9,000원", img: "menu-img/siksa-haemul-sundubu.jpg", desc: "부드러운 순두부와 칼칼한 국물, 해물이 어우러진 순두부찌개" },
+  {, cat: "식사·면·찌개", name: "김치 오뎅우동", price: "9,000원", img: "menu-img/siksa-kimchi-udon.jpg", desc: "진한 오뎅 국물에 김치와 오뎅이 어우러진 감칠맛 가득한 김치우동" },
+  {, cat: "식사·면·찌개", name: "유부 오뎅우동", price: "9,000원", img: "menu-img/siksa-yubu-udon.jpg", desc: "깔끔한 가쓰오부시 국물에 쫀득한 면과 유부를 더한 우동" },
+  {, cat: "식사·면·찌개", name: "얼큰 해물라면", price: "8,000원", img: "menu-img/siksa-haemul-ramyeon.jpg", desc: "얼큰한 국물에 해물과 순두부, 계란이 들어간 라면" },
+  {, cat: "식사·면·찌개", name: "살얼음 냉모밀", price: "7,000원", img: "menu-img/siksa-naengmyeon.jpg", desc: "시원한 살얼음 육수에 고소한 메밀면을 더한 개운한 한 그릇 · 리뷰·SNS 이벤트 메뉴" },
+  {, cat: "식사·면·찌개", name: "매콤 비빔모밀", price: "7,000원", img: "menu-img/siksa-bibim-myeon.jpg", desc: "매콤달콤한 비빔소스와 고소한 메밀면의 조화" },
+  {, cat: "식사·면·찌개", name: "치즈 짜파게티", price: "6,000원", img: "menu-img/siksa-cheese-jjapaghetti.jpg", desc: "담백한 짜파게티 위에 치즈가 부슬 녹아내린 부드러운 한 그릇" },
+  {, cat: "사케·전통주", name: "지리산광시", price: "10,000원", tag: "전통주", desc: "약재가 들어가지만 향이 세지 않고 끝에 오미자맛이 나는 약주" },
+  {, cat: "사케·전통주", name: "빈탄복", price: "14,000원", tag: "전통주", desc: "톡 쏘는 탄산감과 달콤한 과일향의 복분자 과실주" },
+  {, cat: "사케·전통주", name: "산머루주", price: "16,000원", tag: "전통주", desc: "진한 산머루의 풍미가 가득한 달콤한 과실주" },
+  {, cat: "사케·전통주", name: "매실원주", price: "15,000원", tag: "전통주", desc: "고기의 황매실로 만든 은은한 매실향의 깔끔한 리큐르" },
+  {, cat: "사케·전통주", name: "서울의밤", price: "15,000원", tag: "전통주", desc: "자몽향을 가미한 진(GIN) 느낌의 도수 높은 리큐르" },
+  {, cat: "사케·전통주", name: "화요25 (375ml)", price: "32,000원", tag: "전통주", desc: "여주쌀 100%와 지하암반수로 빚은 독특한 향의 증류주" },
+  {, cat: "사케·전통주", name: "모월인41 (500ml)", price: "89,000원", tag: "전통주", desc: "대통령상을 받은 증류주 특유의 깊이와 강렬함" },
+  {, cat: "사케·전통주", name: "히비키 하모니 (700ml)", price: "390,000원", tag: "위스키", desc: "달콤한 오크향과 부드러운 과일 풍미의 위스키 · 한잔(70ml) 40,000원" },
+  {, cat: "사케·전통주", name: "닷사이39 (300ml)", price: "59,000원", tag: "사케", desc: "화려한 향과 산뜻한 단맛, 깔끔한 감칠맛의 준마이다이긴조" },
+  {, cat: "사케·전통주", name: "쿠보타센쥬 (300ml)", price: "39,000원", tag: "사케", desc: "은은하고 투명한 감칠맛이 음식 맛을 방해하지 않는 사케" },
+  {, cat: "사케·전통주", name: "송죽매이오 (300ml·스파클링)", price: "25,000원", tag: "사케", desc: "저도수 스파클링, 샴페인처럼 즐기는 상쾌한 탄산감" },
+  {, cat: "사케·전통주", name: "쇼치쿠바이 텐 (500ml)", price: "15,000원", tag: "사케", desc: "맛과 깔끔함을 함께 잡은 준마이" },
+  {, cat: "사케·전통주", name: "셴300 (300ml)", price: "9,000원", tag: "사케", desc: "은은한 과일향과 부드러운 질감의 혼조조 사케" },
+  {, cat: "사케·전통주", name: "도쿠리 (300ml)", price: "9,000원", tag: "사케", desc: "에도 시대 전통 방식의 깊고 묵직한 맛" },
+  {, cat: "사케·전통주", name: "닷사이23 (720ml)", price: "230,000원", tag: "사케", desc: "야마다니시키를 23%까지 정미한 최고급 준마이다이긴조" },
+  {, cat: "사케·전통주", name: "쿠보타만쥬 (720ml)", price: "195,000원", tag: "사케", desc: "쿠보타 브랜드 최고급 라인, 풍부한 향과 깔끔한 맛" },
+  {, cat: "사케·전통주", name: "쿠보타 (720ml)", price: "115,000원", tag: "사케", desc: "맑고 청초한 향과 부드러운 감칠맛" },
+  {, cat: "사케·전통주", name: "핫카이산 (720ml)", price: "105,000원", tag: "사케", desc: "청사과와 시트러스 향이 어우러진 부드러운 사케" },
+  {, cat: "사케·전통주", name: "월계관 (720ml)", price: "89,000원", tag: "사케", desc: "달콤한 향과 부드러운 맛의 프리미엄 사케" },
+  {, cat: "사케·전통주", name: "히야시보리 (720ml)", price: "69,000원", tag: "사케", desc: "상쾌한 향과 감칠맛이 어우러진 다이긴조" },
+  {, cat: "사케·전통주", name: "준마이클래식 (720ml)", price: "57,000원", tag: "사케", desc: "전통적인 맛과 향을 살린 클래식한 준마이" },
+  {, cat: "사케·전통주", name: "북극공의눈물 (720ml)", price: "43,000원", tag: "사케", desc: "부드럽고 깔끔한 맛, 라벨이 인상적인 준마이" },
+  {, cat: "사케·전통주", name: "간바레오또상 (900ml)", price: "38,000원", tag: "사케", desc: "가벼운 맛과 부드러운 목넘김으로 다양한 음식과 잘 어울림" },
+  {, cat: "사케·전통주", name: "준마이750 (720ml)", price: "37,000원", tag: "사케", desc: "캘리포니아에서 생산된 깔끔한 맛의 가성비 사케" },
+  {, cat: "사케·전통주", name: "히가리마사무네 (720ml)", price: "29,000원", tag: "사케", desc: "고소한 맛과 감칠맛이 조화를 이루는 깔끔한 사케" },
+  {, cat: "맥주·하이볼·음료", name: "레몬사와", price: "8,000원", desc: "레몬사와 원액을 일본에서 직접 공수해 만든 사와" },
+  {, cat: "맥주·하이볼·음료", name: "피치사와", price: "9,000원", desc: "레몬사와에 피치시럽을 더한 달콤한 사와" },
+  {, cat: "맥주·하이볼·음료", name: "얼그레이하이볼", price: "8,000원", desc: "레몬하이볼에 얼그레이 시럽을 더한 칵테일" },
+  {, cat: "맥주·하이볼·음료", name: "나마비루 430ml (기린 생맥주)", price: "8,000원", desc: "매일 관리해 시원하게 즐기는 최고의 생맥주 한잔" },
+  {, cat: "맥주·하이볼·음료", name: "나마비루 300ml (기린 생맥주)", price: "6,000원", desc: "부담 없이 가볍게 즐기는 작은 잔" },
+  {, cat: "맥주·하이볼·음료", name: "레몬하이볼", price: "7,000원", desc: "위스키와 레몬을 적절한 비율로 만든 하이볼" },
+  {, cat: "맥주·하이볼·음료", name: "소주", price: "5,000원", desc: "깔끔한 소주" },
+  {, cat: "맥주·하이볼·음료", name: "맥주", price: "6,000원", desc: "시원한 병맥주" },
+  {, cat: "맥주·하이볼·음료", name: "청하", price: "7,000원", desc: "깔끔한 청하" },
+  {, cat: "맥주·하이볼·음료", name: "무알콜맥주", price: "4,000원", desc: "알코올 없이 즐기는 맥주" },
+  {, cat: "맥주·하이볼·음료", name: "음료수", price: "2,000원", desc: "콜라·사이다 등" }
 ];
 
 let activeCat = "all";
 const listEl = document.getElementById("menu-list");
 const searchEl = document.getElementById("menu-search");
+const noteEl = document.getElementById("menu-note");
+
+const NOTES = {
+  "all": "메뉴 가격은 부가세 포함이며, 사진은 실제 조리 예시입니다. 특가는 매장 사정에 따라 달라질 수 있습니다.",
+  "세트·모리아와세": "화로모듬·세트는 정가에서 특가로 안내합니다. 사시미 세트에는 김·밥·무생채·와사비·초·무순·묵은지·타코와사비가 함께 제공됩니다.",
+  "야키니쿠": "야키니쿠 단품은 처음 주문 시 2접시 이상 주문해 주세요. 괄호 안은 같은 부위의 일본식 명칭입니다.",
+  "사시미·육회": "당일 입고 상태에 따라 일부 사시미는 조기 소진될 수 있습니다.",
+  "이자카야 안주": "밤 9시 이후 이자카야 메뉴로 가볍게 한잔 즐기기 좋습니다.",
+  "식사·면·찌개": "네이버 리뷰·SNS 이벤트로 계란탕·모밀류·타코와사비·생맥주(소)·무알콜주류 중 1가지를 서비스로 드립니다.",
+  "사케·전통주": "사케는 300~720ml 병 기준 가격이며, 히비키 하모니는 한잔(70ml) 40,000원입니다.",
+  "맥주·하이볼·음료": "생맥주는 기린 생맥주입니다."
+};
+
+// fill tab counts
+document.querySelectorAll(".cat-tab").forEach(btn => {
+  const c = btn.dataset.cat;
+  const n = c === "all" ? MENUS.length : MENUS.filter(m => m.cat === c).length;
+  btn.textContent = btn.textContent + " (" + n + ")";
+});
+
+function priceHTML(m) {
+  const was = m.was ? `<span class="price-was">${m.was}</span>` : "";
+  return was + `<span class="price-now">${m.price}</span>`;
+}
 
 function renderMenus() {
   const q = searchEl.value.trim().toLowerCase();
@@ -1057,6 +1188,7 @@ function renderMenus() {
     const qOk = !q || m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
     return catOk && qOk;
   });
+  noteEl.textContent = NOTES[activeCat] || "";
 
   if (!filtered.length) {
     listEl.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--text-muted);">검색 결과가 없습니다.</div>';
@@ -1065,15 +1197,17 @@ function renderMenus() {
 
   listEl.innerHTML = filtered.map(m => `
     <div class="menu-row">
+      <div class="menu-thumb">${m.img ? `<img src="${m.img}" alt="${m.name}" loading="lazy">` : "🍶"}</div>
       <div class="menu-row-main">
         <div class="menu-row-title">
           ${m.rep ? '<span class="menu-rep">대표</span>' : ''}
+          ${m.was ? '<span class="menu-rep" style="background:var(--accent)">특가</span>' : ''}
+          ${m.tag && !m.was ? `<span class="menu-cat-tag">${m.tag}</span>` : ''}
           <span>${m.name}</span>
-          <span class="menu-cat-tag">${m.cat}</span>
         </div>
         <div class="menu-row-desc">${m.desc}</div>
       </div>
-      <div class="menu-row-price">${m.price}</div>
+      <div class="menu-row-price">${priceHTML(m)}</div>
     </div>
   `).join("");
 }
